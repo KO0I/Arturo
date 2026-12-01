@@ -1,0 +1,3 @@
+targets:
+  host:
+    framework: cmake

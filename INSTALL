@@ -1,14 +1,30 @@
-In order to install Arturo from source run:
+Arturo requires Python 3.11 or newer.
 
-    make install
+Install from this checkout with uv:
 
-By default ano is installed into `/usr/local'. You can change this by setting
-PREFIX or DESTDIR variables.
+    uv tool install .
 
-    * DESTDIR changes file system root (`/' by default)
-    * PREFIX sets installation prefix (`/usr/local` by default).
+Or use a Python virtual environment:
 
-Examples:
+    python3 -m venv .venv
+    . .venv/bin/activate
+    python -m pip install .
 
-    * make install DESTDIR=~/ano
-    * make install PREFIX=/usr
+The installed command is ano. With PyYAML and ConfigObj available, you can also
+run from the repository:
+
+    python3 -m ano --help
+
+Install and activate each target's SDK separately. Arturo does not download
+toolchains. See README.md for Arduino CLI, ESP-IDF, Zephyr and CMake examples,
+the target configuration format, and migration from the Python 2 version.
+
+Run checks with scripts/run_tests.sh. CMake and a C compiler enable the native
+compilation integration test; the remaining checks use Python and Arturo's
+installed dependencies.
+
+Targets live in ano.yaml. For legacy projects, run ano migrate --dry-run and
+then ano migrate in the project directory. This converts ano.toml when present,
+otherwise ano.ini, and preserves the original file. Supply the filename to
+choose explicitly. See README.md for FQBN selection, shared config files, and
+unsupported options.

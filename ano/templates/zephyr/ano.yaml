@@ -1,0 +1,5 @@
+targets:
+  kl25z:
+    framework: zephyr
+    board: frdm_kl25z
+    baud: 115200
