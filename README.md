@@ -52,11 +52,14 @@ ano upload -p /dev/ttyACM0
 ano serial -p /dev/ttyACM0
 ```
 
+For a Mega 2560, use `ano build -t mega` and `ano upload -t mega -p /dev/ttyACM0`
+with the same sketch.
+
 Choose another starter with `ano init demo --template esp-idf`:
 
 | Template | Starting target | Tools you provide |
 | --- | --- | --- |
-| `arduino` (default) | Arduino Uno | Arduino CLI and AVR core |
+| `arduino` (default) | Arduino Uno (default) or Mega 2560 | Arduino CLI and AVR core |
 | `esp-idf` | ESP32 | Activated ESP-IDF environment |
 | `zephyr` | NXP FRDM-KL25Z | Zephyr workspace and SDK; pyserial for serial |
 | `cmake` | Native C application | CMake and a C compiler |

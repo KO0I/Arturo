@@ -2,6 +2,16 @@
 # Place each native project in the directory named by its target.
 # Supply missing project-specific variables with --var or in vars.
 targets:
+  uno:
+    framework: arduino
+    directory: arduino-app
+    board: arduino:avr:uno
+
+  mega:
+    framework: arduino
+    directory: arduino-app
+    board: arduino:avr:mega:cpu=atmega2560
+
   esp32:
     framework: esp-idf
     directory: esp32

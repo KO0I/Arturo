@@ -1,5 +1,12 @@
+project:
+  default_target: uno
+
 targets:
   uno:
     framework: arduino
     board: arduino:avr:uno
     baud: 9600
+
+  mega:
+    framework: arduino
+    board: arduino:avr:mega:cpu=atmega2560

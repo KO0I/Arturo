@@ -218,6 +218,7 @@ ano run program -t de1_fpga --var cable=YOUR_CABLE --var chain_file=reviewed.cdf
 
 | Hardware | Configuration approach | Project-specific information still needed |
 | --- | --- | --- |
+| Uno and Mega 2560 | Arduino CLI with the AVR core, using the same sketch in `arduino-app/src` | Create `arduino-app/lib` for local libraries and select the upload port |
 | ESP32 | [ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/tools/idf-py.html), or an [Arduino ESP32 core](https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html) | Exact ESP32 variant and serial port |
 | NXP FRDM-KL25Z | [Zephyr's `frdm_kl25z` target](https://docs.zephyrproject.org/latest/boards/nxp/frdm_kl25z/doc/index.html) | SDK and debug-probe setup |
 | STM32 | [Zephyr board selection](https://docs.zephyrproject.org/latest/develop/west/build-flash-debug.html), or commands for an existing STM32Cube/CMake project | Exact board, framework and probe |
