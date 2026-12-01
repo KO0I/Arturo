@@ -1,0 +1,5 @@
+targets:
+  uno:
+    framework: arduino
+    board: arduino:avr:uno
+    baud: 9600

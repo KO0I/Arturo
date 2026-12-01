@@ -1,0 +1,19 @@
+# Migrated from legacy ano configuration; original files are unchanged.
+project:
+  default_target: legacy
+targets:
+  legacy:
+    framework: arduino
+    vars:
+      board: arduino:avr:uno
+      source_dir: src
+      baud: 9600
+    commands:
+      build:
+      - [arduino-cli, compile, --fqbn, '{board}', --build-path, '{build_dir}', --libraries, '{project}/lib', '{project}/{source_dir}']
+      upload:
+      - [arduino-cli, upload, --fqbn, '{board}', --input-dir, '{build_dir}', --port, '{port}', --verify, '{project}/{source_dir}']
+      serial:
+      - [picocom, '{port}', -b, '{baud}', -l]
+      boards:
+      - [arduino-cli, board, listall]

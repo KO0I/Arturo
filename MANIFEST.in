@@ -1,0 +1,5 @@
+include INSTALL Makefile MIT-LICENSE.txt
+recursive-include scripts *.sh
+recursive-include tests *.py
+recursive-include examples *.yaml *.ini *.ino *.txt
+recursive-include docs *.png *.md

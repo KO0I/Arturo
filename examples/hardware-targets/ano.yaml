@@ -1,0 +1,54 @@
+# Configuration for existing SDK projects, not complete firmware or HDL.
+# Place each native project in the directory named by its target.
+# Supply missing project-specific variables with --var or in vars.
+targets:
+  esp32:
+    framework: esp-idf
+    directory: esp32
+    chip: esp32
+    # Preserve esp32/sdkconfig in .build_ano/esp32/sdkconfig before use.
+
+  kl25z:
+    framework: zephyr
+    directory: zephyr-app
+    board: frdm_kl25z
+
+  stm32:
+    framework: zephyr
+    directory: zephyr-app
+    # Select the actual STM32 board with --var board=NAME from `west boards`.
+
+  orange_pi:
+    framework: linux-cmake
+    directory: linux-app
+    # The toolchain must match this Orange Pi's CPU, OS and sysroot.
+    # destination is an scp destination such as user@hostname:/path/to/hello.
+    commands:
+      build:
+        - [cmake, -S, '.', -B, '{build_dir}', '-DCMAKE_TOOLCHAIN_FILE={toolchain}']
+        - [cmake, --build, '{build_dir}']
+      deploy:
+        - [scp, '{build_dir}/hello', '{destination}']
+
+  de1_fpga:
+    framework: quartus
+    directory: fpga
+    # Use a board-specific Quartus project with verified pin assignments.
+    # quartus_project is its basename; chain_file is its reviewed .cdf file.
+    # cable is the intended programmer's name or number from `jtagconfig`.
+    commands:
+      build:
+        - [quartus_sh, --flow, compile, '{quartus_project}']
+      program:
+        - [quartus_pgm, -c, '{cable}', '{chain_file}']
+
+  de1_hps:
+    framework: linux-cmake
+    directory: hps-app
+    # The ARM/HPS application has a separate build and deployment target.
+    commands:
+      build:
+        - [cmake, -S, '.', -B, '{build_dir}', '-DCMAKE_TOOLCHAIN_FILE={toolchain}']
+        - [cmake, --build, '{build_dir}']
+      deploy:
+        - [scp, '{build_dir}/hello', '{destination}']

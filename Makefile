@@ -1,15 +1,8 @@
 
-DESTDIR=/
-PREFIX=/usr/local
+.PHONY: test install
 
-all:
-	@# do nothing yet
-
-doc:
-	$(MAKE) -f doc/Makefile html
+test:
+	./scripts/run_tests.sh
 
 install:
-	env python2 setup.py install
-
-.PHONY : doc
-.PHONY : install
+	python3 -m pip install .

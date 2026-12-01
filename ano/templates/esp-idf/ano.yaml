@@ -1,0 +1,6 @@
+# For an existing app, copy sdkconfig to .build_ano/esp32/sdkconfig before building.
+targets:
+  esp32:
+    framework: esp-idf
+    chip: esp32
+    baud: 115200

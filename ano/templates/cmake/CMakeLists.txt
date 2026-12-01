@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(arturo_demo C)
+add_executable(hello src/main.c)
+enable_testing()
+add_test(NAME greeting COMMAND hello)
+set_tests_properties(greeting PROPERTIES PASS_REGULAR_EXPRESSION "Hello from Arturo")
