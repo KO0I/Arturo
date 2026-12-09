@@ -6,6 +6,16 @@ from ano.exc import Abort
 # Give each target its own sdkconfig so two chips can share an ESP-IDF source tree.
 _IDF = ["idf.py", "-B", "{build_dir}", "-D", "SDKCONFIG={build_dir}/sdkconfig"]
 _RECIPES = {
+    "jacket": {
+        "vars": {"entry": "src/main.jai"},
+        # With a source file on the command line, Jacket can put the executable
+        # beside the source. Give each Arturo target its own output path.
+        "commands": {
+            "build": [["jacket", "build", "{entry}", "-exe", "{build_dir}/app"]],
+            "check": [["jacket", "check", "{entry}"]],
+            "start": [["jacket", "run", "{entry}", "-exe", "{build_dir}/app"]],
+        },
+    },
     "arduino": {
         "vars": {"source_dir": "src", "baud": 9600},
         "commands": {

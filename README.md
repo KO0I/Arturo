@@ -15,8 +15,8 @@ I am open to suggestions, but I am doing this mainly for my own amusement and fo
 The small workflow you remember from ino and ano: **init, build, upload, serial**.
 
 Arturo keeps those commands and lets each target choose its own framework.
-Describe your targets in YAML, then use the native Arduino, ESP-IDF, Zephyr or
-CMake tools behind them. Custom commands cover other SDKs, Linux applications
+Describe your targets in YAML, then build with Arduino CLI, ESP-IDF, Zephyr,
+CMake or Jacket for Jai. Custom commands cover other SDKs, Linux applications
 and FPGA projects.
 
 This fork is a Python 3 rewrite in development. See [current status](#current-status)
@@ -63,6 +63,7 @@ Choose another starter with `ano init demo --template esp-idf`:
 | `esp-idf` | ESP32 | Activated ESP-IDF environment |
 | `zephyr` | NXP FRDM-KL25Z | Zephyr workspace and SDK; pyserial for serial |
 | `cmake` | Native C application | CMake and a C compiler |
+| `jacket` | Native Jai application or classic Uno firmware | Jacket and a host linker. See [Uno toolchain setup](docs/targets.md#jacket) for firmware. |
 
 `ano init` creates native SDK source files and an `ano.yaml`. It refuses to
 overwrite existing files. See [SDK setup and existing projects](docs/targets.md#sdk-setup-and-existing-projects)
@@ -126,6 +127,8 @@ for board selection, source layout changes and settings that need manual work.
 The command runner and migration paths are tested through the CLI. The Arduino
 starter and migrated blink example compile for Uno with Arduino CLI 1.6.0 and
 AVR core 1.8.8. The CMake starter builds and runs on a Linux host.
+With Jacket 0.44.0, the Jai starter runs on x86-64 Linux and produces an ELF
+and Intel HEX file for the ATmega328P Uno.
 
 ESP-IDF, Zephyr and the other hardware examples have been checked for command
 resolution. Device uploads, programming, deployment and serial sessions still

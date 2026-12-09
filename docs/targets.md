@@ -37,6 +37,7 @@ Omitting `commands` selects the framework's built-in recipe:
 | `esp-idf` | `chip`: ESP-IDF chip name | `build`, `upload`, `serial`, `clean`, `configure` | `IDF_TARGET` from chip, per-target `sdkconfig`, baud 115200 |
 | `zephyr` | `board`: Zephyr board name for builds | `build`, `upload`, `serial`, `debug` | Sources in the target directory, baud 115200 |
 | `cmake` | None; native project supplies its settings | `build`, `check`, `clean` | Sources in the target directory |
+| `jacket` | Host toolchain | `build`, `check`, `start` | Jai entry file `src/main.jai`. Set `vars.entry` for a different path. |
 
 Set `board`, `chip`, `port` and `baud` directly on a target. Put additional
 variables under `vars`, such as Arduino's `source_dir`. A setting can appear
@@ -137,6 +138,48 @@ The [starter configurations](../ano/templates/) are small examples to adapt.
 It can create a project beside unrelated files, including a `.git` directory.
 For an existing project, adapt the relevant template's `ano.yaml` to its board
 and layout. Use `--dry-run` to review the generated commands before building.
+
+### Jacket
+
+Install Jacket and the host linker. The starter uses the same Jai source for a
+native console program and classic Uno firmware. The default target runs on
+your computer. See the [Jacket installation guide](https://jacket.matteopolak.com/learn/getting-started).
+
+```sh
+ano init hello --template jacket
+cd hello
+ano run check
+ano run start
+```
+
+For the Uno, Jacket's `Arduino_Uno` board module supplies the startup code,
+ATmega328P memory layout and 9600-baud serial console. The firmware build
+requires a Jacket installation with the AVR backend, `ld.lld`, AVR compiler
+builtins and `avr-objcopy` on your PATH. Use `jacket toolchain check Arduino_Uno`
+to inspect your setup. QEMU is optional for compiling. Jacket lists bare-metal
+support as experimental. See the [toolchain guide](https://jacket.matteopolak.com/guides/toolchains).
+
+```sh
+ano build -t uno
+```
+
+The outputs are `.build_ano/uno/app.elf` and `.build_ano/uno/app.hex`. With
+Arduino CLI and its AVR core installed, `ano upload -t uno -p PORT` selects
+the HEX file and `ano serial -t uno -p PORT` opens the monitor. The build was
+verified with Jacket 0.44.0 on Linux. Upload and serial still need a board test.
+The Mega 2560 uses a different MCU and memory layout. Its existing Arturo
+target uses the Arduino starter.
+
+If LLD reports an unknown relocation in a debug section of `libgcc.a`, these
+commands worked with Arduino's AVR GCC 7.3.0. Run them from the project with
+that toolchain's `bin` directory on your PATH. They strip debug information
+from a local copy of the ATmega328P runtime and select it for this build.
+
+```sh
+mkdir -p .build_ano/uno
+avr-objcopy --strip-debug "$(avr-gcc -mmcu=atmega328p -print-libgcc-file-name)" .build_ano/uno/libgcc.a
+JAIC_COMPILER_RT="$PWD/.build_ano/uno/libgcc.a" ano build -t uno
+```
 
 ### Arduino
 

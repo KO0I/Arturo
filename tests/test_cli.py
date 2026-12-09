@@ -331,6 +331,15 @@ targets:
                     self.cli("run", action, "-t", name, "--dry-run", *flags)
         self.assertFalse((self.project / ".build_ano").exists())
 
+    @unittest.skipUnless(shutil.which("jacket"), "Jacket is required for the Jai host build")
+    def test_jacket_starter_builds_and_runs_host_program(self):
+        self.cli("init", "--template", "jacket")
+        self.cli("run", "check")
+        self.cli("build")
+        result = self.cli("run", "start")
+        self.assertIn("Hello from Arturo!", result.stdout.splitlines())
+        self.assertFalse((self.project / ".build_ano/uno").exists())
+
     @unittest.skipUnless(shutil.which("cmake") and shutil.which("cc"), "CMake and a C compiler are required")
     def test_native_cmake_template_builds_and_executes_a_real_program(self):
         self.cli("init", "--template", "cmake")

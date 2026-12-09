@@ -1,0 +1,19 @@
+project:
+  default_target: host
+
+targets:
+  host:
+    framework: jacket
+
+  uno:
+    framework: jacket
+    board: arduino:avr:uno
+    baud: 9600
+    commands:
+      build:
+        - [jacket, build, src/main.jai, --target, Arduino_Uno, -exe, '{build_dir}/app.elf']
+        - [avr-objcopy, -O, ihex, -j, .text, -j, .data, '{build_dir}/app.elf', '{build_dir}/app.hex']
+      upload:
+        - [arduino-cli, upload, --fqbn, '{board}', --port, '{port}', --verify, --input-file, '{build_dir}/app.hex']
+      serial:
+        - [arduino-cli, monitor, --port, '{port}', --config, 'baudrate={baud}']
